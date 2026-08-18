@@ -1,5 +1,7 @@
 # TurboDown · 极速下载器
 
+> 🐙 GitHub: https://github.com/sunparrow/TurboDown ｜ 下载最新版请查看 Releases
+
 免费、不限速、支持断点续传的本地下载工具，专为科研场景设计：
 **HuggingFace 大模型**、**GEO 数据集**、**TCGA/GDC 原始数据**，以及任意 HTTP 直链。
 

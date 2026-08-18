@@ -45,7 +45,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleShortVersionString</key><string>1.1.0</string>
   <key>CFBundleVersion</key><string>2</string>
   <key>CFBundleIconFile</key><string>icon</string>
-  <key>TDGitHubRepo</key><string>__GITHUB_REPO__</string>
+  <key>TDGitHubRepo</key><string>sunparrow/TurboDown</string>
   <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
   <key>NSPrincipalClass</key><string>NSApplication</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
