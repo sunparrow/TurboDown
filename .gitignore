@@ -1,0 +1,15 @@
+# 依赖与构建
+.venv/
+winbuild/
+__pycache__/
+*.pyc
+
+# 本地数据（含任务历史/可能的 Token）
+data/
+
+# 发布产物（通过 GitHub Releases 分发）
+dist/
+
+# macOS
+.DS_Store
+*.log
