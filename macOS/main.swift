@@ -283,6 +283,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         """, injectionTime: .atDocumentStart, forMainFrameOnly: true))
         uc.add(self, name: "tdlog")
         uc.add(self, name: "tdopenurl")
+        uc.add(self, name: "tdwindow")
         config.userContentController = uc
         // 非持久化存储：每次启动全新加载，避免旧资源缓存
         config.websiteDataStore = WKWebsiteDataStore.nonPersistent()
@@ -328,6 +329,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             NSLog("[page] %@", s)
         } else if message.name == "tdopenurl", let s = message.body as? String, let u = URL(string: s) {
             NSWorkspace.shared.open(u)   // 用系统默认浏览器打开（下载更新页等）
+        } else if message.name == "tdwindow", let d = message.body as? [String: Any] {
+            // 顶栏拖拽移动窗口 / 双击缩放（macOS 窗口惯例）
+            if let dx = (d["dx"] as? NSNumber)?.doubleValue,
+               let dy = (d["dy"] as? NSNumber)?.doubleValue {
+                let f = window.frame
+                window.setFrameOrigin(NSPoint(x: f.origin.x + dx, y: f.origin.y - dy))
+            } else if (d["t"] as? String) == "zoom" {
+                window.zoom(nil)
+            }
         }
     }
 }

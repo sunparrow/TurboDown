@@ -1008,6 +1008,38 @@ document.addEventListener("drop", (e) => {
   if (m) showClipBar(m[0]);
 });
 
+// 按住顶栏拖动窗口（原生 App 模式）
+if (window.__tdNative) {
+  const topbar = document.querySelector(".topbar");
+  let drag = null;
+  const sendWin = (msg) => {
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tdwindow) {
+      window.webkit.messageHandlers.tdwindow.postMessage(msg);
+    }
+  };
+  topbar.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, input, select, a")) return;   // 交互元素不拖动
+    if (e.button !== 0) return;
+    try { e.target.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+    drag = { x: e.screenX, y: e.screenY };
+    e.preventDefault();
+  });
+  topbar.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.screenX - drag.x, dy = e.screenY - drag.y;
+    if (dx === 0 && dy === 0) return;
+    drag = { x: e.screenX, y: e.screenY };
+    sendWin({ t: "move", dx, dy });
+  });
+  const endDrag = () => { drag = null; };
+  topbar.addEventListener("pointerup", endDrag);
+  topbar.addEventListener("pointercancel", endDrag);
+  topbar.addEventListener("dblclick", (e) => {
+    if (e.target.closest("button, input, select, a")) return;
+    sendWin({ t: "zoom" });   // 双击顶栏缩放窗口（macOS 惯例）
+  });
+}
+
 /* ---------------- 启动 ---------------- */
 async function init() {
   console.log("[turbo] init", location.href, "native:", !!window.__tdNative);
